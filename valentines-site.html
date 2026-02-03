@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day ♡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Satisfy&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #ff6b9d;
+            --soft-pink: #ffc2d4;
+            --light-pink: #ffe5ec;
+            --accent-red: #ff4757;
+            --cream: #fff5f7;
+            --text-dark: #5a3e4a;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-pink) 50%, var(--soft-pink) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart-bg {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .heart-bg:nth-child(1) {
+            left: 10%;
+            top: 20%;
+            font-size: 40px;
+            animation-delay: 0s;
+        }
+
+        .heart-bg:nth-child(2) {
+            left: 80%;
+            top: 60%;
+            font-size: 60px;
+            animation-delay: 3s;
+        }
+
+        .heart-bg:nth-child(3) {
+            left: 50%;
+            top: 10%;
+            font-size: 30px;
+            animation-delay: 6s;
+        }
+
+        .heart-bg:nth-child(4) {
+            left: 20%;
+            top: 80%;
+            font-size: 50px;
+            animation-delay: 9s;
+        }
+
+        .heart-bg:nth-child(5) {
+            left: 70%;
+            top: 30%;
+            font-size: 35px;
+            animation-delay: 12s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-family: 'Satisfy', cursive;
+            font-size: 4rem;
+            color: var(--primary-pink);
+            text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.2);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            font-weight: 300;
+        }
+
+        /* Icons Grid */
+        .icons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .icon-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.15);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .icon-card:nth-child(1) { animation-delay: 0.2s; }
+        .icon-card:nth-child(2) { animation-delay: 0.4s; }
+        .icon-card:nth-child(3) { animation-delay: 0.6s; }
+
+        .icon-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 107, 157, 0.1) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .icon-card:hover::before {
+            transform: scale(1);
+        }
+
+        .icon-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.3);
+        }
+
+        .icon-wrapper {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        .icon-card:hover .icon-wrapper {
+            animation: bounce 0.6s;
+        }
+
+        .icon-card h3 {
+            color: var(--primary-pink);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .icon-card p {
+            color: var(--text-dark);
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(90, 62, 74, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.3);
+            animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-pink);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-red);
+        }
+
+        .close-btn:hover {
+            background: var(--primary-pink);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-content h2 {
+            font-family: 'Satisfy', cursive;
+            color: var(--primary-pink);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .modal-content .love-letter {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .modal-content .love-letter p {
+            margin-bottom: 20px;
+        }
+
+        .modal-content img {
+            width: 100%;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .playlist-container {
+            background: linear-gradient(135deg, var(--soft-pink), var(--light-pink));
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .song-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .song-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.2);
+        }
+
+        .song-icon {
+            font-size: 2rem;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .song-info h4 {
+            color: var(--primary-pink);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .song-info p {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Valentine Question Section */
+        .valentine-question {
+            background: white;
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.2);
+            margin-top: 40px;
+            animation: fadeInUp 1s ease-out backwards;
+            animation-delay: 0.8s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .valentine-question::before {
+            content: '💕';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 100px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        .valentine-question::after {
+            content: '💝';
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            font-size: 100px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .valentine-question h2 {
+            font-family: 'Satisfy', cursive;
+            font-size: 3rem;
+            color: var(--primary-pink);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .valentine-btn {
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-red));
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.4);
+        }
+
+        .no-btn {
+            background: var(--light-pink);
+            color: var(--text-dark);
+        }
+
+        .no-btn:hover {
+            background: var(--soft-pink);
+        }
+
+        .response-message {
+            margin-top: 40px;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .response-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .celebration {
+            display: none;
+            font-size: 3rem;
+            margin-top: 20px;
+        }
+
+        .celebration.show {
+            display: block;
+            animation: celebrationPop 0.6s ease-out;
+        }
+
+        @keyframes celebrationPop {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(-15px); }
+            50% { transform: translateY(0); }
+            75% { transform: translateY(-8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .icon-wrapper {
+                font-size: 4rem;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .modal-content h2 {
+                font-size: 2rem;
+            }
+
+            .modal-content .love-letter {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts">
+        <div class="heart-bg">💕</div>
+        <div class="heart-bg">💝</div>
+        <div class="heart-bg">💖</div>
+        <div class="heart-bg">💗</div>
+        <div class="heart-bg">💓</div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>To My Sweetest Woman In The World</h1>
+            <p>To the Most Beautiful Wife In This Life</p>
+        </div>
+
+        <div class="icons-container">
+            <!-- Love Letter Icon -->
+            <div class="icon-card" onclick="openModal('letter')">
+                <div class="icon-wrapper">💌</div>
+                <h3>Love Letter</h3>
+                <p>cute message for your cuteness</p>
+            </div>
+
+            <!-- Memory Photo Icon -->
+            <div class="icon-card" onclick="openModal('photo')">
+                <div class="icon-wrapper">📸</div>
+                <h3>Our Memory</h3>
+                <p>Cute picture because you're the cutest</p>
+            </div>
+
+            <!-- Music Playlist Icon -->
+            <div class="icon-card" onclick="openModal('playlist')">
+                <div class="icon-wrapper">🎵</div>
+                <h3>Our Playlist</h3>
+                <p>Cute songs that remind me of you cutie</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Love Letter Modal -->
+    <div id="letterModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('letter')">×</button>
+            <h2>To My Love</h2>
+            <div class="love-letter">
+                <p>idk from where should i start or how will i finish this because im sure the second i start i cant stop , first of all i wanna tell u that i love you so much and i adore u and i breathe u , i cant live wout u i cant live wout ur cuteness fr ure the best thing ever happened to me , ure my life ure my everything ure me literally me , i miss u so much and i miss kissing u i miss hugging u i miss our laughs and i cant wait to go back to that</p>
+                
+                <p>i also wanna say that no matter what happens in this life i want you to know that ill always stick by ur side , ik things happen but this doesn't mean the end of the world no our world will be infinite ppl will talk abt u , we have a crazy syngery like ive never seen this synergy between two ppl like this we have love we have attraction we have everything .
+</p>
+                
+                <p>i wanna tell u that your man loves u so much loves u loves u loves u and no matter how many times i say this word itll never be enough because its never enough im the luckiest to have you and ill do anything for u because u deserve u make my minute u make my hour u make my day u make my week u make my month u make my year u make my whole life just by smiling just by looking at me , i love u so much baby and ill always do thank you for everything youre doing</p>
+                
+                <p style="text-align: center; font-family: 'Satisfy', cursive; font-size: 1.5rem; color: #ff6b9d; margin-top: 30px;">Forever together ♡</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Modal -->
+<div id="photoModal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('photo')">×</button>
+        <h2>Our Special Moment</h2>
+        <div class="love-letter">
+            <p style="text-align: center; margin-bottom: 20px;">i just want you to take a minute looking at both of us in this picture just to see how perfect we are together</p>
+            <img src="baby.jpg" alt="Our Special Moment" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
+            <p style="text-align: center; font-style: italic; margin-top: 20px; color: #ff6b9d;">You are the hottest cutest sexiest woman itw</p>
+        </div>
+    </div>
+</div>
+
+    <!-- Playlist Modal -->
+    <div id="playlistModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('playlist')">×</button>
+            <h2>Our Love Playlist</h2>
+            <div class="love-letter">
+                <p style="text-align: center;">just yassine being yassine , here are cute songs that reminds me of u ♡</p>
+                <div class="playlist-container">
+                    <div class="song-item">
+                        <div class="song-icon">🎶</div>
+                        <div class="song-info">
+                            <h4>طاحو عينها في عينيا - khadhraoui ghaith</h4>
+                            <p>i literally drown in your eyes</p>
+                        </div>
+                    </div>
+                    <div class="song-item">
+                        <div class="song-icon">💕</div>
+                        <div class="song-info">
+                            <h4>I Adore You - hugel</h4>
+                            <p>i adore u so much baby</p>
+                        </div>
+                    </div>
+                    <div class="song-item">
+                        <div class="song-icon">🌟</div>
+                        <div class="song-info">
+                            <h4>Avec Toi - Allan</h4>
+                            <p>Cant thank you enough for what you do for me</p>
+                        </div>
+                    </div>
+                    <div class="song-item">
+                        <div class="song-icon">✨</div>
+                        <div class="song-info">
+                            <h4>Stereo Love - Edward Maya</h4>
+                            <p>me whenever i look at you</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Valentine Question Section -->
+    <div class="valentine-question">
+        <h2>Will you be my Valentine?</h2>
+        <div class="buttons-container">
+            <button class="valentine-btn yes-btn" onclick="handleYes()">Yes! 💖</button>
+            <button class="valentine-btn no-btn" id="noBtn" onclick="handleNo()">No</button>
+        </div>
+        <div class="response-message" id="responseMessage"></div>
+        <div class="celebration" id="celebration">🎉 💕 ✨ 💝 🎊 💗 🎉</div>
+    </div>
+
+
+    <script>
+        function openModal(type) {
+            const modal = document.getElementById(type + 'Modal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(type) {
+            const modal = document.getElementById(type + 'Modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Valentine Question Functions
+        function handleYes() {
+            const responseMessage = document.getElementById('responseMessage');
+            const celebration = document.getElementById('celebration');
+            const buttonsContainer = document.querySelector('.buttons-container');
+            
+            buttonsContainer.style.opacity = '0';
+            buttonsContainer.style.transform = 'scale(0.8)';
+            
+            setTimeout(() => {
+                buttonsContainer.style.display = 'none';
+                responseMessage.innerHTML = "We are the cutest couple ever! I love you so much! 💖";
+                responseMessage.classList.add('show');
+                celebration.classList.add('show');
+            }, 400);
+        }
+
+        function handleNo() {
+            const noBtn = document.getElementById('noBtn');
+            const responseMessage = document.getElementById('responseMessage');
+            const celebration = document.getElementById('celebration');
+            const buttonsContainer = document.querySelector('.buttons-container');
+            
+            // Change the No button to Yes
+            noBtn.innerHTML = 'Yes! 💖';
+            noBtn.classList.remove('no-btn');
+            noBtn.classList.add('yes-btn');
+            noBtn.onclick = handleYes;
+            
+            // Show the playful message
+            responseMessage.innerHTML = "THE YES WAS THE OTHER ONE<br>YOU THINK YOU HAVE A CHOICE PICKING NO MESKINA";
+            responseMessage.style.color = '#ff6b9d';
+            responseMessage.classList.add('show');
+            
+            // Add a shake animation to the message
+            responseMessage.style.animation = 'shake 0.5s ease';
+        }
+
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                75% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
